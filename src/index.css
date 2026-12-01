@@ -2175,15 +2175,22 @@ fieldset legend {
 .scale-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 14px;
+  flex-wrap: nowrap;
+  /* Keeps the end labels glued to the number row on one line at every
+     width this form is used at; a phone narrow enough to still overflow
+     scrolls horizontally here rather than wrapping a label onto its own
+     line (Issue_Set_3 item 2/3/4 — "Very clear"/"Very realistic"/"Very
+     useful" must stay next to the 5-button, not fall to the next row). */
+  overflow-x: auto;
+  padding-bottom: 2px;
 }
 .scale-end-label {
   font-size: 0.78rem;
   color: var(--text-muted);
-  flex: 1 1 90px;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
-.scale-end-label:last-child { text-align: right; }
 
 .scale-options {
   display: flex;
@@ -2193,6 +2200,7 @@ fieldset legend {
 .scale-option {
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   border: 1px solid var(--border-soft);
@@ -2213,9 +2221,9 @@ fieldset legend {
   box-shadow: 0 0 0 1px rgba(77,216,255,0.3);
 }
 
-@media (max-width: 520px) {
-  .scale-row { justify-content: center; }
-  .scale-end-label { flex-basis: 100%; text-align: center !important; }
+@media (max-width: 480px) {
+  .scale-option { width: 38px; height: 38px; font-size: 0.88rem; }
+  .scale-row { gap: 10px; }
 }
 
 /* Registration's "what do you lead?" 3-card picker (Register.jsx) — same

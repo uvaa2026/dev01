@@ -192,18 +192,16 @@ export default function Feedback() {
           lead="Your feedback has already been recorded for this account. We read every response — it shapes the next version."
         />
         <section>
-          <div className="auth-shell" style={{ gridTemplateColumns: '1fr' }}>
-            <div className="auth-main">
-              <div className="auth-card" style={{ textAlign: 'center' }}>
-                <div className="status-msg success" style={{ display: 'block' }} role="status">
-                  {status === 'submitted'
-                    ? "Thank you for taking part in the UVAA pilot. We've recorded your feedback."
-                    : "You've already submitted feedback for this account — thank you."}
-                </div>
-                <Link to="/my-page" className="btn btn-primary btn-block" style={{ marginTop: '20px' }}>
-                  Back to My Page
-                </Link>
+          <div className="doc-page">
+            <div className="doc-section" style={{ textAlign: 'center' }}>
+              <div className="status-msg success" style={{ display: 'block' }} role="status">
+                {status === 'submitted'
+                  ? "Thank you for taking part in the UVAA pilot. We've recorded your feedback."
+                  : "You've already submitted feedback for this account — thank you."}
               </div>
+              <Link to="/my-page" className="btn btn-primary btn-block" style={{ marginTop: '20px', maxWidth: 300, marginLeft: 'auto', marginRight: 'auto' }}>
+                Back to My Page
+              </Link>
             </div>
           </div>
         </section>
@@ -220,9 +218,9 @@ export default function Feedback() {
       />
 
       <section>
-        <div className="auth-shell" style={{ gridTemplateColumns: '1fr', maxWidth: 640, margin: '0 auto' }}>
-          <div className="auth-main">
-            <form className="auth-card" onSubmit={handleSubmit} noValidate>
+        <div className="doc-page">
+          <div className="doc-section">
+            <form onSubmit={handleSubmit} noValidate>
               <div className="field">
                 <label htmlFor="fullName">Name<span className="required-star">*</span></label>
                 <input
@@ -252,13 +250,13 @@ export default function Feedback() {
 
               <ScaleQuestion
                 name="scenariosRealism" label="3. How realistic did the scenarios feel for decisions you face at work?" required
-                lowLabel="Not" highLabel="Very realistic"
+                lowLabel="Not realistic" highLabel="Very realistic"
                 value={form.scenariosRealism} onChange={update}
               />
 
               <ScaleQuestion
                 name="reportUsefulness" label="4. How useful was your report?" required
-                lowLabel="Not" highLabel="Very useful"
+                lowLabel="Not useful" highLabel="Very useful"
                 value={form.reportUsefulness} onChange={update}
               />
 
