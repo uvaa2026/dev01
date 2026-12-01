@@ -2162,6 +2162,62 @@ fieldset legend {
 .option-text { font-size: 0.96rem; color: var(--text-secondary); line-height: 1.55; padding-top: 4px; }
 .option.selected .option-text { color: var(--text-primary); }
 
+/* A field label's required-field marker, outside a .checkbox-row (which
+   has its own .required modifier above) — used by plain .field labels,
+   e.g. Feedback.jsx's required questions. */
+.required-star { color: var(--accent-magenta); margin-left: 3px; }
+
+/* 1–5 linear-scale question (Feedback.jsx Q2–Q4) — same button-as-radio
+   language as .option above (border/background on .selected, cyan accent),
+   laid out as a compact row of numbered buttons between two end labels
+   instead of a vertical list, since a scale reads left-to-right rather
+   than as a list of sentences. */
+.scale-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.scale-end-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  flex: 1 1 90px;
+}
+.scale-end-label:last-child { text-align: right; }
+
+.scale-options {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.scale-option {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.scale-option:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.scale-option:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+.scale-option.selected {
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan);
+  color: #04101a;
+  box-shadow: 0 0 0 1px rgba(77,216,255,0.3);
+}
+
+@media (max-width: 520px) {
+  .scale-row { justify-content: center; }
+  .scale-end-label { flex-basis: 100%; text-align: center !important; }
+}
+
 /* Registration's "what do you lead?" 3-card picker (Register.jsx) — same
    selected/hover language as .option above, laid out as a vertical stack of
    cards with a bold leading sentence over a muted description instead of a

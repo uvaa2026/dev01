@@ -197,6 +197,17 @@ export const api = {
   // facilitator-only).
   getReport: () => request('/assessment/report', { method: 'GET' }),
 
+  // --- Pilot feedback (Feedback.jsx) ------------------------------------
+  // GET /feedback/me — { submitted } for the signed-in respondent, so the
+  // page can show a thank-you state instead of the form on a repeat visit.
+  getFeedbackStatus: () => request('/feedback/me', { method: 'GET' }),
+
+  // POST /feedback — one submission per respondent; the API 409s on a
+  // second attempt (see routes/feedback.js). See feedbackSchema in
+  // uvaa-api's lib/validation.js for the exact field list.
+  submitFeedback: (payload) =>
+    request('/feedback', { method: 'POST', body: JSON.stringify(payload) }),
+
   // Admin-only endpoints (require is_admin on the signed-in account —
   // AdminRoute gates access on the frontend, the API enforces it again on
   // every request). Never called for a regular respondent.
@@ -223,6 +234,10 @@ export const api = {
   // group-level report (facilitator/Super Admin side — keeps patternGrid
   // when the cohort is large enough; see lib/cohortReport.js on the API).
   adminGetCohortReport: (id) => request(`/admin/organisations/${id}/cohort-report`, { method: 'GET' }),
+
+  // GET /admin/feedback — every pilot feedback submission, newest first.
+  // Super Admin only (see requireAdmin.js) — mirrors adminListUsers above.
+  adminListFeedback: () => request('/admin/feedback', { method: 'GET' }),
 
   // GET /admin/export — streams an .xlsx workbook (every respondent's
   // profile, final scores, and raw Guna/Construct answers). Not run through

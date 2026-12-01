@@ -40,6 +40,7 @@ export default function AdminUsers() {
       <div className="admin-nav-tabs">
         <span className="admin-nav-tab active">Users</span>
         <Link to="/admin/organisations" className="admin-nav-tab">Organisations</Link>
+        <Link to="/admin/feedback" className="admin-nav-tab">Feedback</Link>
       </div>
 
       <div className="admin-header">

@@ -18,6 +18,7 @@ import ForgotPassword from './pages/ForgotPassword.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
 import OrgForgotPassword from './pages/OrgForgotPassword.jsx'
 import MyPage from './pages/MyPage.jsx'
+import Feedback from './pages/Feedback.jsx'
 import Report from './pages/Report.jsx'
 import BeforeYouBegin from './pages/assessment/BeforeYouBegin.jsx'
 import GunaProfiler from './pages/assessment/GunaProfiler.jsx'
@@ -26,6 +27,7 @@ import AdminUsers from './pages/admin/AdminUsers.jsx'
 import AdminUserDetail from './pages/admin/AdminUserDetail.jsx'
 import AdminOrganisations from './pages/admin/AdminOrganisations.jsx'
 import AdminOrganisationDetail from './pages/admin/AdminOrganisationDetail.jsx'
+import AdminFeedback from './pages/admin/AdminFeedback.jsx'
 import OrgRegister from './pages/OrgRegister.jsx'
 import OrgLogin from './pages/OrgLogin.jsx'
 import OrgAdminDashboard from './pages/org-admin/OrgAdminDashboard.jsx'
@@ -103,6 +105,14 @@ export default function App() {
               }
             />
             <Route
+              path="/feedback"
+              element={
+                <ProtectedRoute>
+                  <Feedback />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/assessment/begin"
               element={
                 <ProtectedRoute>
@@ -155,6 +165,14 @@ export default function App() {
               element={
                 <AdminRoute>
                   <AdminOrganisationDetail />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="/admin/feedback"
+              element={
+                <AdminRoute>
+                  <AdminFeedback />
                 </AdminRoute>
               }
             />
