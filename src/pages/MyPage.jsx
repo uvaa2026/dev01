@@ -183,6 +183,12 @@ export default function MyPage() {
             </>
           )}
         </section>
+
+        <section className="mypage-card">
+          <h3>Pilot feedback</h3>
+          <p>Taken part in the UVAA pilot? Two minutes of feedback helps us shape the next version.</p>
+          <Link to="/feedback" className="btn btn-ghost btn-block">Give feedback</Link>
+        </section>
       </div>
     </div>
   )
